@@ -466,14 +466,57 @@ document.addEventListener('DOMContentLoaded', () => {
     })
   }
 
-  /* =======================================
-     11. FORMULARIO DE CONTACTO
-  ======================================= */
+  /* ========================================
+   11. FORMULARIO DE CONTACTO
+======================================== */
 
   const contactForm = document.querySelector('#contact-form')
-
   const formNote = document.querySelector('#form-note')
 
+  const contactMethods = document.querySelectorAll(
+    'input[name="medioContacto"]'
+  )
+
+  const emailField = document.querySelector('#email-field')
+  const whatsappField = document.querySelector('#whatsapp-field')
+
+  const emailInput = document.querySelector('#contact-email')
+  const whatsappInput = document.querySelector('#contact-whatsapp')
+
+  // Cambiar el medio de contacto
+  function updateContactMethod () {
+    const selectedMethod = document.querySelector(
+      'input[name="medioContacto"]:checked'
+    )
+
+    if (
+      !selectedMethod ||
+      !emailField ||
+      !whatsappField ||
+      !emailInput ||
+      !whatsappInput
+    )
+      return
+
+    const isEmail = selectedMethod.value === 'email'
+
+    emailField.hidden = !isEmail
+    whatsappField.hidden = isEmail
+
+    emailInput.required = isEmail
+    emailInput.disabled = !isEmail
+
+    whatsappInput.required = !isEmail
+    whatsappInput.disabled = isEmail
+  }
+
+  contactMethods.forEach(method => {
+    method.addEventListener('change', updateContactMethod)
+  })
+
+  updateContactMethod()
+
+  // Preparar mensaje
   if (contactForm) {
     contactForm.addEventListener('submit', event => {
       event.preventDefault()
@@ -484,7 +527,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const nombre = String(formData.get('nombre') || '').trim()
 
-      const email = String(formData.get('email') || '').trim()
+      const medio = String(formData.get('medioContacto') || 'email')
+
+      const contacto = String(formData.get(medio) || '').trim()
 
       const empresa = String(formData.get('empresa') || '').trim()
 
@@ -496,7 +541,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const body = [
         `Nombre: ${nombre}`,
-        `Email: ${email}`,
+        `Medio de contacto: ${medio === 'email' ? 'Email' : 'WhatsApp'}`,
+        `Datos de contacto: ${contacto}`,
         `Empresa: ${empresa || 'No indicada'}`,
         `Tipo de oportunidad: ${tipo}`,
         '',

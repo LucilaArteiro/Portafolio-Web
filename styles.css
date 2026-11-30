@@ -1858,3 +1858,74 @@ details p + p {
     transition: none;
   }
 }
+/* BOTÓN DEL CERTIFICADO */
+
+.certificate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin-top: 18px;
+  transition: transform 0.3s ease;
+}
+
+.certificate-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* ========================================
+   MEDIO DE CONTACTO
+======================================== */
+
+.contact-method {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.contact-method legend {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.contact-options {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.contact-form .contact-options label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: 1px solid rgba(129, 85, 238, 0.35);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-form .contact-options input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: #8155ee;
+}
+
+.contact-options label:has(input:checked) {
+  background: rgba(129, 85, 238, 0.15);
+  border-color: #8155ee;
+}
+
+.contact-form [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .contact-options label {
+    flex: 1;
+    justify-content: center;
+  }
+}

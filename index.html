@@ -178,22 +178,32 @@
           </p>
 
           <div class="about-grid">
-            <!-- Formación -->
-            <article class="panel about-wide">
-              <div class="panel-icon">🎓</div>
 
-              <p>Digitalers Front End Developer · 2026</p>
-              <span>Formación finalizada</span>
+<!-- Formación -->
+<article class="panel about-wide">
+  <div class="panel-icon">🎓</div>
 
-              <details>
-                <summary>Conocer más</summary>
+  <p>Digitalers Front End Developer · 2026</p>
+  <span>Formación finalizada</span>
 
-                <p>
-                  Mi formación se complementa con la práctica en proyectos web
-                  reales. Incorporaremos certificados cuando estén disponibles.
-                </p>
-              </details>
-            </article>
+  <details>
+    <summary>Conocer más</summary>
+
+    <p>
+      Mi formación se complementa con la práctica en
+      proyectos web reales.
+    </p>
+  </details>
+
+  <a
+    href="./assets/certificado-digitalers.png"
+    class="btn btn-outline btn-small certificate-btn"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Ver certificado ↗
+  </a>
+</article>
 
             <!-- Qué desarrollo -->
             <article class="panel">
@@ -537,16 +547,59 @@
                 />
               </label>
 
-              <label>
-                Email
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  autocomplete="email"
-                  placeholder="tu@email.com"
-                />
-              </label>
+
+<!-- Medio de contacto -->
+<fieldset class="contact-method">
+  <legend>Medio de contacto</legend>
+
+  <div class="contact-options">
+    <label>
+      <input
+        type="radio"
+        name="medioContacto"
+        value="email"
+        checked
+      />
+      Email
+    </label>
+
+    <label>
+      <input
+        type="radio"
+        name="medioContacto"
+        value="whatsapp"
+      />
+      WhatsApp
+    </label>
+  </div>
+</fieldset>
+
+<!-- Contacto por email -->
+<label id="email-field">
+  Correo electrónico
+  <input
+    type="email"
+    name="email"
+    id="contact-email"
+    autocomplete="email"
+    placeholder="tu@email.com"
+    required
+  />
+</label>
+
+<!-- Contacto por WhatsApp -->
+<label id="whatsapp-field" hidden>
+  Número de WhatsApp
+  <input
+    type="tel"
+    name="whatsapp"
+    id="contact-whatsapp"
+    autocomplete="tel"
+    placeholder="+54 9 341..."
+    disabled
+  />
+</label>
+
 
               <label>
                 Empresa (opcional)
@@ -641,7 +694,7 @@
       <div class="container footer-inner">
         <div>
           <strong>Lucila Arteiro</strong>
-          <p>Desarrolladora Web Frontend</p>
+          <p>Desarrolladora Web Front End</p>
         </div>
 
         <div class="footer-links">
