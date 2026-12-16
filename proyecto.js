@@ -9,15 +9,20 @@ document.addEventListener('DOMContentLoaded', () => {
   ======================================= */
 
   const projects = {
+    /* =====================================
+       VIRTUOSA IND
+    ====================================== */
+
     virtuosa: {
-      title: 'Virtuosa Inc',
+      title: 'Virtuosa Ind',
       category: 'Proyecto profesional',
       subtitle: 'Tienda de indumentaria y panel administrativo',
+
       description:
         'Desarrollo de una tienda web de indumentaria con catálogo organizado por categorías, carrito conectado a WhatsApp y panel administrativo para gestionar productos.',
 
       about:
-        'Virtuosa Inc es un proyecto de tienda online desarrollado para facilitar la presentación y administración de productos de indumentaria. La parte pública permite explorar el catálogo y preparar pedidos, mientras que el panel administrativo está pensado para que la dueña pueda realizar modificaciones sin tener que editar el código de la página.',
+        'Virtuosa Ind es un proyecto de tienda online desarrollado para facilitar la presentación y administración de productos de indumentaria. La parte pública permite explorar el catálogo y preparar pedidos, mientras que el panel administrativo está pensado para que la dueña pueda realizar modificaciones sin tener que editar el código de la página.',
 
       type: 'Tienda web',
       status: 'Finalizado',
@@ -31,14 +36,9 @@ document.addEventListener('DOMContentLoaded', () => {
         'Diseño responsive'
       ],
 
-      // Reemplazá las rutas por tus capturas reales.
-      // Si todavía no tenés imágenes, dejá el array vacío.
-      images: [],
+      cover: './assets/proyectos/virtuosa-ind/portada.png',
 
-      cover: '',
-
-      // Agregá los enlaces cuando los quieras publicar.
-      website: '',
+      website: 'https://virtuosa-ind.netlify.app/',
       github: '',
 
       features: [
@@ -97,6 +97,10 @@ document.addEventListener('DOMContentLoaded', () => {
       roadmap: []
     },
 
+    /* =====================================
+       ORGANIZADOR DE EXÁMENES
+    ====================================== */
+
     examenes: {
       title: 'Organizador de exámenes',
       category: 'Proyecto personal',
@@ -114,7 +118,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       technologies: ['HTML', 'CSS', 'JavaScript'],
 
-      images: [],
       cover: '',
       website: '',
       github: '',
@@ -143,11 +146,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       ],
 
-      // No inventamos desafíos técnicos ni resultados.
-      // Los agregaremos cuando revisemos el proyecto.
       challenges: [],
 
-      // Etapas de referencia: confirmar estado real.
       roadmap: [
         {
           title: 'Definición de funcionalidades',
@@ -170,6 +170,10 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
 
+    /* =====================================
+       PANEL ADMINISTRATIVO PARA KIOSCO
+    ====================================== */
+
     kiosco: {
       title: 'Panel administrativo para kiosco',
       category: 'Proyecto personal',
@@ -187,7 +191,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       technologies: ['HTML', 'CSS', 'JavaScript'],
 
-      images: [],
       cover: '',
       website: '',
       github: '',
@@ -353,7 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
     actionsContainer.appendChild(link)
   }
 
-  createAction('Ver sitio web ↗', project.website, 'btn btn-primary')
+  createAction('Visitar página web ↗', project.website, 'btn btn-primary')
 
   createAction('Ver código en GitHub ↗', project.github, 'btn btn-outline')
 
@@ -377,285 +380,23 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* =======================================
-     8. GALERÍA DE IMÁGENES
+     8. RECORRIDO EN VIDEO
   ======================================= */
 
-  const galleryImages = project.images
+  const videoSection = getElement('project-video-section')
 
-  const mainImage = getElement('gallery-main-image')
-  const placeholder = getElement('gallery-placeholder')
+  const projectVideo = getElement('project-video')
 
-  const thumbnailsContainer = getElement('gallery-thumbnails')
-
-  const galleryCounter = getElement('gallery-counter')
-
-  const previousButton = getElement('gallery-prev')
-
-  const nextButton = getElement('gallery-next')
-
-  const expandButton = getElement('gallery-expand')
-
-  let currentImageIndex = 0
-
-  function updateGallery () {
-    if (!mainImage || !placeholder) return
-
-    if (galleryImages.length === 0) {
-      mainImage.hidden = true
-      placeholder.hidden = false
-
-      if (galleryCounter) {
-        galleryCounter.textContent = 'Todavía no hay capturas disponibles.'
-      }
-
-      if (previousButton) {
-        previousButton.disabled = true
-      }
-
-      if (nextButton) {
-        nextButton.disabled = true
-      }
-
-      if (expandButton) {
-        expandButton.hidden = true
-      }
-
-      return
-    }
-
-    const currentImage = galleryImages[currentImageIndex]
-
-    mainImage.src = currentImage.src
-
-    mainImage.alt =
-      currentImage.alt || `Captura ${currentImageIndex + 1} de ${project.title}`
-
-    mainImage.hidden = false
-    placeholder.hidden = true
-
-    if (galleryCounter) {
-      galleryCounter.textContent = `${currentImageIndex + 1} de ${
-        galleryImages.length
-      }`
-    }
-
-    if (previousButton) {
-      previousButton.disabled = galleryImages.length < 2
-    }
-
-    if (nextButton) {
-      nextButton.disabled = galleryImages.length < 2
-    }
-
-    if (expandButton) {
-      expandButton.hidden = false
-    }
-
-    updateThumbnails()
+  if (videoSection && projectId === 'virtuosa') {
+    videoSection.hidden = false
   }
 
-  function updateThumbnails () {
-    if (!thumbnailsContainer) return
-
-    thumbnailsContainer.replaceChildren()
-
-    galleryImages.forEach((imageData, index) => {
-      const button = createElement('button', 'gallery-thumbnail')
-
-      button.type = 'button'
-
-      button.setAttribute('aria-label', `Ver imagen ${index + 1}`)
-
-      if (index === currentImageIndex) {
-        button.classList.add('active')
-      }
-
-      const image = document.createElement('img')
-
-      image.src = imageData.src
-      image.alt = imageData.alt || ''
-
-      button.appendChild(image)
-
-      button.addEventListener('click', () => {
-        currentImageIndex = index
-        updateGallery()
-      })
-
-      thumbnailsContainer.appendChild(button)
-    })
+  if (projectVideo && projectId === 'virtuosa') {
+    projectVideo.load()
   }
-
-  function nextImage () {
-    if (galleryImages.length < 2) return
-
-    currentImageIndex = (currentImageIndex + 1) % galleryImages.length
-
-    updateGallery()
-    updateLightboxImage()
-  }
-
-  function previousImage () {
-    if (galleryImages.length < 2) return
-
-    currentImageIndex =
-      (currentImageIndex - 1 + galleryImages.length) % galleryImages.length
-
-    updateGallery()
-    updateLightboxImage()
-  }
-
-  previousButton?.addEventListener('click', previousImage)
-
-  nextButton?.addEventListener('click', nextImage)
-
-  updateGallery()
 
   /* =======================================
-     9. AMPLIAR IMÁGENES
-  ======================================= */
-
-  const lightbox = getElement('gallery-lightbox')
-
-  const lightboxImage = getElement('lightbox-image')
-
-  const closeLightboxButton = getElement('lightbox-close')
-
-  const lightboxPrevious = getElement('lightbox-prev')
-
-  const lightboxNext = getElement('lightbox-next')
-
-  let previousFocus = null
-
-  function updateLightboxImage () {
-    if (!lightboxImage || galleryImages.length === 0) {
-      return
-    }
-
-    const imageData = galleryImages[currentImageIndex]
-
-    lightboxImage.src = imageData.src
-
-    lightboxImage.alt = imageData.alt || `Imagen ampliada de ${project.title}`
-  }
-
-  function openLightbox () {
-    if (!lightbox || galleryImages.length === 0) {
-      return
-    }
-
-    previousFocus = document.activeElement
-
-    updateLightboxImage()
-
-    lightbox.hidden = false
-
-    lightbox.setAttribute('aria-hidden', 'false')
-
-    document.body.classList.add('lightbox-open')
-
-    closeLightboxButton?.focus()
-  }
-
-  function closeLightbox () {
-    if (!lightbox || lightbox.hidden) return
-
-    lightbox.hidden = true
-
-    lightbox.setAttribute('aria-hidden', 'true')
-
-    document.body.classList.remove('lightbox-open')
-
-    previousFocus?.focus()
-  }
-
-  expandButton?.addEventListener('click', openLightbox)
-
-  mainImage?.addEventListener('click', openLightbox)
-
-  closeLightboxButton?.addEventListener('click', closeLightbox)
-
-  lightboxPrevious?.addEventListener('click', previousImage)
-
-  lightboxNext?.addEventListener('click', nextImage)
-
-  lightbox?.addEventListener('click', event => {
-    if (event.target === lightbox) {
-      closeLightbox()
-    }
-  })
-
-  document.addEventListener('keydown', event => {
-    if (!lightbox || lightbox.hidden) return
-
-    if (event.key === 'Escape') {
-      closeLightbox()
-    }
-
-    if (event.key === 'ArrowRight') {
-      nextImage()
-    }
-
-    if (event.key === 'ArrowLeft') {
-      previousImage()
-    }
-
-    if (event.key === 'Tab') {
-      const focusable = Array.from(
-        lightbox.querySelectorAll('button:not([disabled])')
-      )
-
-      if (focusable.length === 0) return
-
-      const first = focusable[0]
-      const last = focusable[focusable.length - 1]
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault()
-        last.focus()
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault()
-        first.focus()
-      }
-    }
-  })
-
-  /* =======================================
-     10. DESLIZAMIENTO TÁCTIL
-  ======================================= */
-
-  const galleryArea = getElement('gallery-image-container')
-
-  let touchStartX = 0
-
-  galleryArea?.addEventListener(
-    'touchstart',
-    event => {
-      touchStartX = event.changedTouches[0].screenX
-    },
-    { passive: true }
-  )
-
-  galleryArea?.addEventListener(
-    'touchend',
-    event => {
-      const touchEndX = event.changedTouches[0].screenX
-
-      const difference = touchEndX - touchStartX
-
-      if (Math.abs(difference) < 50) return
-
-      if (difference < 0) {
-        nextImage()
-      } else {
-        previousImage()
-      }
-    },
-    { passive: true }
-  )
-
-  /* =======================================
-     11. FUNCIONALIDADES
+     9. FUNCIONALIDADES
   ======================================= */
 
   const featuresContainer = getElement('project-features')
@@ -687,7 +428,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* =======================================
-     12. DESAFÍOS Y SOLUCIONES
+     10. DESAFÍOS Y SOLUCIONES
   ======================================= */
 
   const challengesContainer = getElement('project-challenges')
@@ -748,7 +489,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* =======================================
-     13. ROADMAP
+     11. ROADMAP
   ======================================= */
 
   const roadmapSection = getElement('project-roadmap-section')
@@ -804,7 +545,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* =======================================
-     14. NAVEGACIÓN ENTRE PROYECTOS
+     12. NAVEGACIÓN ENTRE PROYECTOS
   ======================================= */
 
   const projectOrder = ['virtuosa', 'examenes', 'kiosco']
@@ -836,7 +577,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* =======================================
-     15. MENSAJE DE CONSOLA
+     13. MENSAJE DE CONSOLA
   ======================================= */
 
   console.log(`Proyecto cargado: ${project.title}`)

@@ -183,72 +183,39 @@
         </div>
       </section>
 
-      <!-- =====================================
-         GALERÍA DE IMÁGENES
-    ====================================== -->
-
-      <section class="section section-muted" id="galeria">
+      <!-- RECORRIDO EN VIDEO -->
+      <section
+        class="section project-video-section"
+        id="project-video-section"
+        hidden
+      >
         <div class="container">
-          <p class="eyebrow">VISTA DEL PROYECTO</p>
+          <p class="eyebrow">EXPERIENCIA DIGITAL</p>
 
           <h2>
-            Galería de
-            <span class="gradient-text"> imágenes </span>
+            Recorrido por
+            <span class="gradient-text"> la tienda </span>
           </h2>
 
           <p class="section-intro">
-            Explorá las diferentes pantallas y funcionalidades del proyecto.
+            Conocé la experiencia de navegación y las funcionalidades
+            desarrolladas para Virtuosa Ind.
           </p>
 
-          <div class="project-gallery">
-            <!-- Imagen principal -->
-            <div class="gallery-main">
-              <button
-                class="gallery-arrow gallery-prev"
-                id="gallery-prev"
-                aria-label="Imagen anterior"
-              >
-                ‹
-              </button>
-
-              <div class="gallery-image-container" id="gallery-image-container">
-                <img
-                  id="gallery-main-image"
-                  src=""
-                  alt="Captura del proyecto"
-                  hidden
-                />
-
-                <div class="gallery-placeholder" id="gallery-placeholder">
-                  <span>▣</span>
-
-                  <p>Próximamente agregaremos las capturas reales.</p>
-                </div>
-              </div>
-
-              <button
-                class="gallery-arrow gallery-next"
-                id="gallery-next"
-                aria-label="Imagen siguiente"
-              >
-                ›
-              </button>
-            </div>
-
-            <!-- Miniaturas -->
-            <div class="gallery-thumbnails" id="gallery-thumbnails"></div>
-
-            <!-- Contador -->
-            <p class="gallery-counter" id="gallery-counter"></p>
-
-            <!-- Ampliar -->
-            <button
-              class="btn btn-outline gallery-expand"
-              id="gallery-expand"
-              type="button"
+          <div class="project-video-container">
+            <video
+              id="project-video"
+              controls
+              preload="metadata"
+              playsinline
+              poster="./assets/proyectos/virtuosa-ind/portada.png"
             >
-              ⛶ Ampliar imagen
-            </button>
+              <source
+                src="./assets/proyectos/virtuosa-ind/recorrido-completo.mp4"
+                type="video/mp4"
+              />
+              Tu navegador no admite la reproducción de video.
+            </video>
           </div>
         </div>
       </section>
@@ -360,46 +327,6 @@
         </div>
       </section>
     </main>
-
-    <!-- =====================================
-       VENTANA PARA AMPLIAR IMÁGENES
-  ====================================== -->
-
-    <div
-      class="gallery-lightbox"
-      id="gallery-lightbox"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Imagen ampliada del proyecto"
-      aria-hidden="true"
-      hidden
-    >
-      <button
-        class="lightbox-close"
-        id="lightbox-close"
-        aria-label="Cerrar imagen"
-      >
-        ✕
-      </button>
-
-      <button
-        class="lightbox-arrow"
-        id="lightbox-prev"
-        aria-label="Imagen anterior"
-      >
-        ‹
-      </button>
-
-      <img id="lightbox-image" src="" alt="Captura ampliada del proyecto" />
-
-      <button
-        class="lightbox-arrow"
-        id="lightbox-next"
-        aria-label="Imagen siguiente"
-      >
-        ›
-      </button>
-    </div>
 
     <!-- =====================================
        FOOTER

@@ -142,11 +142,11 @@
                 <div class="studio-identity-glow"></div>
 
                 <div class="studio-identity-logo">
-                  <span class="studio-identity-symbol"> L. </span>
-
-                  <strong> LUCILA STUDIO </strong>
-
-                  <small> DESARROLLO Y DISEÑO WEB </small>
+                  <img
+                    src="./assets/Logos/lucila-studio.png"
+                    alt="Lucila Studio - Desarrollo y diseño web"
+                    class="studio-logo-original"
+                  />
                 </div>
 
                 <span class="studio-float studio-float-one">
@@ -360,127 +360,6 @@
       </section>
 
       <!-- =====================================
-         4. PLANES WEB
-    ====================================== -->
-
-      <section class="section" id="planes">
-        <div class="container">
-          <p class="eyebrow">OPCIONES DE DESARROLLO</p>
-
-          <h2>
-            Tres formas de
-            <span class="gradient-text"> comenzar. </span>
-          </h2>
-
-          <p class="section-intro">
-            Trabajo con tres planes que sirven como punto de partida. El alcance
-            y el presupuesto final se adaptan a las necesidades de cada
-            proyecto.
-          </p>
-
-          <div class="studio-plans-grid">
-            <!-- PLAN 1 -->
-            <article class="panel studio-plan-card">
-              <span class="studio-plan-number"> 01 </span>
-
-              <h3>Web Inicial</h3>
-
-              <p>
-                Para negocios que necesitan presentar su marca y ofrecer
-                información de contacto.
-              </p>
-
-              <ul class="studio-plan-list">
-                <li>Página de presentación</li>
-
-                <li>Información del negocio</li>
-
-                <li>Galería de imágenes</li>
-
-                <li>Enlaces a redes sociales</li>
-
-                <li>Botón de WhatsApp</li>
-
-                <li>Diseño responsive</li>
-              </ul>
-
-              <a href="#studio-contacto" class="btn btn-outline">
-                Consultar por este plan
-              </a>
-            </article>
-
-            <!-- PLAN 2 -->
-            <article class="panel studio-plan-card studio-plan-featured">
-              <span class="studio-plan-highlight"> CATÁLOGO DIGITAL </span>
-
-              <span class="studio-plan-number"> 02 </span>
-
-              <h3>Web Plus</h3>
-
-              <p>
-                Para marcas que necesitan mostrar sus productos de manera
-                organizada.
-              </p>
-
-              <ul class="studio-plan-list">
-                <li>Todo lo incluido en Web Inicial</li>
-
-                <li>Catálogo de productos</li>
-
-                <li>Fotografías y precios</li>
-
-                <li>Categorías de productos</li>
-
-                <li>Información de talles y colores</li>
-
-                <li>Consultas por producto</li>
-              </ul>
-
-              <a href="#studio-contacto" class="btn btn-primary">
-                Consultar por este plan
-              </a>
-            </article>
-
-            <!-- PLAN 3 -->
-            <article class="panel studio-plan-card">
-              <span class="studio-plan-number"> 03 </span>
-
-              <h3>Web Completa</h3>
-
-              <p>
-                Para negocios que necesitan una tienda más completa y
-                herramientas de administración.
-              </p>
-
-              <ul class="studio-plan-list">
-                <li>Todo lo incluido en Web Plus</li>
-
-                <li>Carrito de productos</li>
-
-                <li>Envío de pedidos por WhatsApp</li>
-
-                <li>Panel administrativo</li>
-
-                <li>Carga y edición de productos</li>
-
-                <li>Gestión del catálogo</li>
-              </ul>
-
-              <a href="#studio-contacto" class="btn btn-outline">
-                Consultar por este plan
-              </a>
-            </article>
-          </div>
-
-          <p class="studio-plans-note">
-            Los planes se personalizan según el proyecto. La carga de productos,
-            el mantenimiento y otros servicios adicionales pueden presupuestarse
-            por separado.
-          </p>
-        </div>
-      </section>
-
-      <!-- =====================================
          5. PROCESO DE TRABAJO
     ====================================== -->
 
@@ -603,8 +482,8 @@
       </section>
 
       <!-- =====================================
-         6. PROYECTO DESTACADO
-    ====================================== -->
+     6. PROYECTO DESTACADO
+====================================== -->
 
       <section class="section" id="studio-proyectos">
         <div class="container">
@@ -621,28 +500,21 @@
           </p>
 
           <article class="studio-featured-project">
+            <!-- Vista previa real de Virtuosa Ind -->
             <div class="studio-project-preview">
-              <div class="studio-browser">
-                <div class="studio-browser-bar">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
-
-                <div class="studio-browser-content">
-                  <small> TIENDA ONLINE </small>
-
-                  <strong> VIRTUOSA INC </strong>
-
-                  <p>Catálogo · Carrito · Panel administrativo</p>
-                </div>
-              </div>
+              <img
+                src="./assets/Proyectos/virtuosa-ind/portada.png"
+                alt="Vista previa de la tienda online Virtuosa Ind"
+                class="studio-project-preview-image"
+                loading="lazy"
+              />
             </div>
 
+            <!-- Información del proyecto -->
             <div class="studio-project-info">
-              <span class="tag"> DESARROLLO WEB </span>
+              <span class="tag">DESARROLLO WEB</span>
 
-              <h3>Virtuosa Inc</h3>
+              <h3>Virtuosa Ind</h3>
 
               <p>
                 Tienda online de indumentaria con catálogo organizado, carrito
@@ -657,17 +529,29 @@
                 <span>Panel administrativo</span>
               </div>
 
-              <a href="proyecto.html?id=virtuosa" class="btn btn-primary">
-                Ver proyecto completo ↗
-              </a>
+              <!-- Botones de acceso -->
+              <div class="studio-project-actions">
+                <a
+                  href="https://virtuosa-ind.netlify.app/"
+                  class="btn btn-primary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visitar página web ↗
+                </a>
+
+                <a href="proyecto.html?id=virtuosa" class="btn btn-outline">
+                  Ver proyecto completo
+                </a>
+              </div>
             </div>
           </article>
         </div>
       </section>
 
       <!-- =====================================
-         7. HERRAMIENTAS
-    ====================================== -->
+     7. HERRAMIENTAS
+====================================== -->
 
       <section class="section section-muted" id="studio-herramientas">
         <div class="container">
@@ -685,30 +569,42 @@
 
           <div class="studio-tools-grid">
             <div class="studio-tool">
+              <img src="./assets/Logos/html5.svg" alt="HTML5" />
               <span>HTML5</span>
             </div>
 
             <div class="studio-tool">
-              <span>CSS3</span>
+              <img src="./assets/Logos/css.svg" alt="CSS" />
+              <span>CSS</span>
             </div>
 
             <div class="studio-tool">
+              <img src="./assets/Logos/javascript.svg" alt="JavaScript" />
               <span>JavaScript</span>
             </div>
 
             <div class="studio-tool">
+              <img src="./assets/Logos/git.svg" alt="Git" />
               <span>Git</span>
             </div>
 
             <div class="studio-tool">
+              <img src="./assets/Logos/github.svg" alt="GitHub" />
               <span>GitHub</span>
             </div>
 
             <div class="studio-tool">
+              <img src="./assets/Logos/netlify.svg" alt="Netlify" />
               <span>Netlify</span>
             </div>
 
             <div class="studio-tool">
+              <img src="./assets/Logos/cloudflare.svg" alt="Cloudflare Pages" />
+              <span>Cloudflare Pages</span>
+            </div>
+
+            <div class="studio-tool">
+              <img src="./assets/Logos/supabase.svg" alt="Supabase" />
               <span>Supabase</span>
             </div>
           </div>
@@ -716,8 +612,8 @@
       </section>
 
       <!-- =====================================
-         8. CONTACTO
-    ====================================== -->
+     8. CONTACTO
+====================================== -->
 
       <section class="section studio-contact-section" id="studio-contacto">
         <div class="container">
@@ -741,27 +637,51 @@
                 Cualquier consulta o pregunta es bienvenida, sin compromiso.
               </p>
 
-              <div class="studio-contact-actions">
-                <a
-                  href="mailto:lucilaarteiro2003@gmail.com?subject=Consulta%20para%20Lucila%20Studio"
-                  class="btn btn-primary"
-                >
-                  Enviar un correo
-                </a>
 
-                <a
-                  href="https://www.instagram.com/"
-                  class="btn btn-outline"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Instagram
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+<div class="studio-contact-actions">
+
+  <!-- CORREO -->
+  <a
+    href="mailto:lucilaarteiro2003@gmail.com?subject=Consulta%20para%20Lucila%20Studio"
+    class="btn btn-primary contact-icon-btn"
+  >
+    <img
+      src="https://cdn.simpleicons.org/gmail/FFFFFF"
+      alt=""
+    />
+    Enviar un correo
+  </a>
+
+  <!-- INSTAGRAM -->
+  <a
+    href="https://www.instagram.com/"
+    class="btn btn-outline contact-icon-btn"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <img
+      src="https://cdn.simpleicons.org/instagram/FFFFFF"
+      alt=""
+    />
+    Instagram
+  </a>
+
+  <!-- WHATSAPP -->
+  <a
+    href="https://wa.me/5493416752798"
+    class="btn btn-outline contact-icon-btn"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <img
+      src="https://cdn.simpleicons.org/whatsapp/FFFFFF"
+      alt=""
+    />
+    WhatsApp
+  </a>
+
+</div>
+
     </main>
 
     <!-- =====================================
@@ -781,8 +701,6 @@
 
           <a href="#servicios"> Servicios </a>
 
-          <a href="#planes"> Planes </a>
-
           <a href="#proceso"> Cómo trabajo </a>
 
           <a href="#studio-contacto"> Contacto </a>
@@ -798,5 +716,20 @@
         </a>
       </div>
     </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a
+      href="https://wa.me/5493416752798"
+      class="whatsapp-float"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contactarme por WhatsApp"
+      title="Escribime por WhatsApp"
+    >
+      <img
+        src="https://cdn.simpleicons.org/whatsapp/FFFFFF"
+        alt="Logo de WhatsApp"
+      />
+    </a>
   </body>
 </html>

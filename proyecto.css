@@ -1,7 +1,6 @@
 /* =========================================
    LUCILA ARTEIRO — DETALLE DE PROYECTOS
    proyecto.css
-
    Complementa styles.css
 ========================================= */
 
@@ -55,7 +54,6 @@
 
 .project-hero-info h1 {
   margin: 15px 0 20px;
-
   font-size: clamp(2.8rem, 5vw, 5rem);
   overflow-wrap: anywhere;
 }
@@ -85,7 +83,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-
   margin-top: 32px;
 }
 
@@ -104,24 +101,19 @@
 
 .project-image-frame {
   position: relative;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
 
   width: 100%;
-  min-height: 370px;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  padding: 0;
 
   overflow: hidden;
 
   border: 1px solid rgba(185, 153, 236, 0.4);
   border-radius: 25px;
 
-  background: linear-gradient(
-    135deg,
-    rgba(129, 85, 238, 0.32),
-    rgba(228, 119, 212, 0.18)
-  );
+  background: #171127;
 
   box-shadow: 0 25px 75px rgba(0, 0, 0, 0.2), 0 0 45px rgba(129, 85, 238, 0.12);
 
@@ -129,16 +121,21 @@
 }
 
 .project-image-frame:hover {
-  transform: translateY(-7px);
+  transform: translateY(-5px);
 
   box-shadow: 0 35px 85px rgba(0, 0, 0, 0.25), 0 0 50px rgba(129, 85, 238, 0.18);
 }
 
 .project-image-frame img {
+  display: block;
+
   width: 100%;
   height: 100%;
 
   object-fit: cover;
+  object-position: top center;
+
+  border-radius: inherit;
 }
 
 .project-image-placeholder {
@@ -149,7 +146,7 @@
   gap: 15px;
 
   width: 100%;
-  min-height: 370px;
+  height: 100%;
 
   padding: 35px;
   text-align: center;
@@ -220,266 +217,7 @@
 }
 
 /* =========================================
-   4. GALERÍA
-========================================= */
-
-.project-gallery {
-  max-width: 1050px;
-  margin: 45px auto 0;
-}
-
-.gallery-main {
-  position: relative;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  min-height: 470px;
-
-  overflow: hidden;
-
-  border: 1px solid var(--border);
-  border-radius: 23px;
-
-  background: var(--surface);
-}
-
-.gallery-image-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 100%;
-  min-height: 470px;
-
-  overflow: hidden;
-}
-
-.gallery-image-container img {
-  display: block;
-
-  width: 100%;
-  max-height: 650px;
-
-  object-fit: contain;
-}
-
-.gallery-image-container img[hidden] {
-  display: none;
-}
-
-.gallery-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-
-  min-height: 470px;
-  width: 100%;
-
-  padding: 35px;
-  text-align: center;
-}
-
-.gallery-placeholder span {
-  color: var(--pink);
-  font-size: 4.5rem;
-}
-
-.gallery-placeholder p {
-  max-width: 350px;
-}
-
-/* Flechas */
-
-.gallery-arrow {
-  position: absolute;
-  top: 50%;
-  z-index: 5;
-
-  display: grid;
-  place-items: center;
-
-  width: 46px;
-  height: 46px;
-
-  transform: translateY(-50%);
-
-  border: 1px solid var(--border);
-  border-radius: 50%;
-
-  background: rgba(23, 20, 44, 0.88);
-  color: #ffffff;
-
-  font-size: 2rem;
-  line-height: 1;
-
-  backdrop-filter: blur(10px);
-
-  transition: background 0.2s ease, scale 0.2s ease;
-}
-
-.gallery-arrow:hover {
-  background: var(--primary);
-  scale: 1.07;
-}
-
-.gallery-arrow:disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
-}
-
-.gallery-prev {
-  left: 20px;
-}
-
-.gallery-next {
-  right: 20px;
-}
-
-/* Miniaturas */
-
-.gallery-thumbnails {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 13px;
-
-  margin-top: 22px;
-}
-
-.gallery-thumbnail {
-  width: 100px;
-  height: 75px;
-
-  padding: 4px;
-
-  overflow: hidden;
-
-  border: 2px solid transparent;
-  border-radius: 12px;
-
-  background: var(--surface);
-  cursor: pointer;
-
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.gallery-thumbnail:hover {
-  transform: translateY(-4px);
-}
-
-.gallery-thumbnail.active {
-  border-color: var(--pink);
-}
-
-.gallery-thumbnail img {
-  width: 100%;
-  height: 100%;
-
-  border-radius: 7px;
-  object-fit: cover;
-}
-
-.gallery-counter {
-  margin-top: 18px;
-
-  text-align: center;
-  font-size: 0.82rem;
-}
-
-.gallery-expand {
-  display: flex;
-  width: fit-content;
-
-  margin: 20px auto 0;
-}
-
-/* =========================================
-   5. VENTANA PARA AMPLIAR IMÁGENES
-========================================= */
-
-.gallery-lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 3000;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-
-  padding: 65px 25px 25px;
-
-  background: rgba(10, 7, 20, 0.96);
-  backdrop-filter: blur(20px);
-}
-
-.gallery-lightbox[hidden] {
-  display: none;
-}
-
-.gallery-lightbox img {
-  display: block;
-
-  max-width: min(85vw, 1200px);
-  max-height: 85vh;
-
-  object-fit: contain;
-  border-radius: 10px;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 20px;
-  right: 25px;
-
-  display: grid;
-  place-items: center;
-
-  width: 46px;
-  height: 46px;
-
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-
-  font-size: 1.3rem;
-}
-
-.lightbox-arrow {
-  display: grid;
-  place-items: center;
-
-  flex-shrink: 0;
-
-  width: 50px;
-  height: 50px;
-
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-
-  font-size: 2rem;
-}
-
-.lightbox-close:hover,
-.lightbox-arrow:hover {
-  background: var(--primary);
-}
-
-body.lightbox-open {
-  overflow: hidden;
-}
-
-/* =========================================
-   6. FUNCIONALIDADES
+   4. FUNCIONALIDADES
 ========================================= */
 
 .project-features-grid {
@@ -511,7 +249,7 @@ body.lightbox-open {
 }
 
 /* =========================================
-   7. DESAFÍOS Y SOLUCIONES
+   5. DESAFÍOS Y SOLUCIONES
 ========================================= */
 
 .project-challenges {
@@ -541,7 +279,6 @@ body.lightbox-open {
 
 .challenge-step strong {
   display: block;
-
   margin-bottom: 8px;
 
   color: var(--pink);
@@ -552,8 +289,22 @@ body.lightbox-open {
   font-size: 0.88rem;
 }
 
+.project-challenge-card details {
+  margin-top: 12px;
+}
+
+.project-challenge-card details[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.project-challenge-card details[open] summary {
+  margin-bottom: 0;
+}
+
 /* =========================================
-   8. ROADMAP DE DESARROLLO
+   6. ROADMAP DE DESARROLLO
 ========================================= */
 
 #project-roadmap-section[hidden] {
@@ -629,7 +380,6 @@ body.lightbox-open {
 
 .roadmap-status {
   display: inline-block;
-
   margin-bottom: 12px;
 
   color: var(--pink);
@@ -638,7 +388,7 @@ body.lightbox-open {
 }
 
 /* =========================================
-   9. NAVEGACIÓN ENTRE PROYECTOS
+   7. NAVEGACIÓN ENTRE PROYECTOS
 ========================================= */
 
 .project-navigation {
@@ -682,7 +432,7 @@ body.lightbox-open {
 }
 
 /* =========================================
-   10. ESTADOS VACÍOS
+   8. ESTADOS VACÍOS
 ========================================= */
 
 .project-empty {
@@ -704,7 +454,46 @@ body.lightbox-open {
 }
 
 /* =========================================
-   11. RESPONSIVE — TABLETS
+   9. RECORRIDO EN VIDEO
+========================================= */
+
+.project-video-section {
+  padding-top: 55px;
+  padding-bottom: 80px;
+}
+
+.project-video-section .section-intro {
+  max-width: 650px;
+  margin-bottom: 32px;
+}
+
+.project-video-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(180, 120, 255, 0.35);
+  border-radius: 20px;
+
+  background: #100b1d;
+
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.3);
+}
+
+.project-video-container video {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+/* =========================================
+   10. RESPONSIVE — TABLETS
 ========================================= */
 
 @media (max-width: 1000px) {
@@ -726,7 +515,7 @@ body.lightbox-open {
 }
 
 /* =========================================
-   12. RESPONSIVE — CELULARES
+   11. RESPONSIVE — CELULARES
 ========================================= */
 
 @media (max-width: 768px) {
@@ -752,55 +541,13 @@ body.lightbox-open {
     font-size: clamp(2.6rem, 9vw, 4rem);
   }
 
-  .project-image-frame,
-  .project-image-placeholder {
+  .project-image-frame {
     min-height: 290px;
   }
 
   .project-features-grid,
   .project-challenges {
     grid-template-columns: 1fr;
-  }
-
-  .gallery-main,
-  .gallery-image-container,
-  .gallery-placeholder {
-    min-height: 300px;
-  }
-
-  .gallery-arrow {
-    width: 38px;
-    height: 38px;
-    font-size: 1.6rem;
-  }
-
-  .gallery-prev {
-    left: 10px;
-  }
-
-  .gallery-next {
-    right: 10px;
-  }
-
-  .gallery-thumbnail {
-    width: 75px;
-    height: 60px;
-  }
-
-  .gallery-lightbox {
-    gap: 5px;
-    padding: 70px 8px 20px;
-  }
-
-  .gallery-lightbox img {
-    max-width: calc(100vw - 100px);
-    max-height: 75vh;
-  }
-
-  .lightbox-arrow {
-    width: 38px;
-    height: 38px;
-    font-size: 1.6rem;
   }
 
   .project-navigation {
@@ -810,54 +557,25 @@ body.lightbox-open {
   .project-actions .btn {
     width: 100%;
   }
-}
 
-/* =========================================
-   13. ACCESIBILIDAD
-========================================= */
+  .project-video-section {
+    padding-top: 35px;
+    padding-bottom: 55px;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  .project-image-frame,
-  .gallery-arrow,
-  .gallery-thumbnail,
-  .project-nav-card {
-    animation: none;
-    transition: none;
+  .project-video-container {
+    border-radius: 12px;
   }
 }
 
 /* =========================================
-   AJUSTES DE LA GALERÍA
+   12. ACCESIBILIDAD
 ========================================= */
 
-.gallery-placeholder[hidden],
-.gallery-expand[hidden],
-.project-nav-card[hidden] {
-  display: none;
-}
-
-.gallery-image-container img:not([hidden]) {
-  cursor: zoom-in;
-}
-
-.project-challenge-card details {
-  margin-top: 12px;
-}
-
-.project-challenge-card details[open] {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.project-challenge-card details[open] summary {
-  margin-bottom: 0;
-}
-
-.gallery-thumbnail:focus-visible,
-.gallery-arrow:focus-visible,
-.lightbox-arrow:focus-visible,
-.lightbox-close:focus-visible {
-  outline: 3px solid var(--pink);
-  outline-offset: 3px;
+@media (prefers-reduced-motion: reduce) {
+  .project-image-frame,
+  .project-nav-card {
+    animation: none;
+    transition: none;
+  }
 }

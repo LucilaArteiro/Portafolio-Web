@@ -280,6 +280,11 @@ document.addEventListener('DOMContentLoaded', () => {
         name: 'Netlify',
         icon: 'netlify.svg',
         description: 'Despliegue y alojamiento de proyectos web.'
+      },
+      {
+        name: 'Cloudflare Pages',
+        icon: 'cloudflare.svg',
+        description: 'Despliegue y alojamiento de sitios web.'
       }
     ],
 

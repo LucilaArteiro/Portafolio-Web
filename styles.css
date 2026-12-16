@@ -666,7 +666,9 @@ p {
   color: #d2bce9;
 }
 
-/* Tarjetas tecnológicas flotantes */
+/* ========================================
+   TARJETAS TECNOLÓGICAS FLOTANTES
+======================================== */
 
 .tech-float {
   position: absolute;
@@ -677,7 +679,6 @@ p {
   justify-content: center;
 
   min-width: 90px;
-
   padding: 12px 17px;
 
   border-radius: 14px;
@@ -697,24 +698,56 @@ p {
   animation: floatTech 5s ease-in-out infinite;
 }
 
+/* HTML5 */
 .float-html {
   top: 14%;
   left: -50px;
   animation-delay: 0s;
 }
 
+/* CSS3 */
 .float-css {
   top: 48%;
   right: -55px;
   animation-delay: 1.1s;
 }
 
+/* JavaScript */
 .float-js {
   bottom: 8%;
   left: -38px;
   animation-delay: 2.2s;
 }
 
+/* React */
+.float-react {
+  top: -4%;
+  right: 15%;
+  animation-delay: 0.6s;
+}
+
+/* TypeScript */
+.float-typescript {
+  top: 32%;
+  left: -65px;
+  animation-delay: 1.8s;
+}
+
+/* Next.js */
+.float-next {
+  bottom: 27%;
+  right: -65px;
+  animation-delay: 2.8s;
+}
+
+/* Git */
+.float-git {
+  bottom: -7%;
+  right: 20%;
+  animation-delay: 3.5s;
+}
+
+/* Animación independiente */
 @keyframes floatTech {
   0%,
   100% {
@@ -723,6 +756,44 @@ p {
 
   50% {
     transform: translateY(-13px);
+  }
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+  .tech-float {
+    min-width: 75px;
+    padding: 9px 11px;
+    font-size: 0.72rem;
+    border-radius: 11px;
+  }
+
+  .float-html {
+    left: -12px;
+  }
+
+  .float-css {
+    right: -12px;
+  }
+
+  .float-js {
+    left: -10px;
+  }
+
+  .float-react {
+    right: 5%;
+  }
+
+  .float-typescript {
+    left: -15px;
+  }
+
+  .float-next {
+    right: -15px;
+  }
+
+  .float-git {
+    right: 8%;
   }
 }
 
@@ -1076,63 +1147,31 @@ details p + p {
   background: var(--surface);
 }
 
+/* Vista previa de Virtuosa Ind */
+
 .project-visual {
-  min-height: 340px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 24px;
-
-  border-radius: 18px;
-
-  background: linear-gradient(
-    135deg,
-    rgba(129, 85, 238, 0.4),
-    rgba(228, 119, 212, 0.22)
-  );
-}
-
-.mock-browser {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  gap: 22px;
-
   width: 100%;
-  min-height: 250px;
-
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 15px;
-
-  background: #20182f;
-  color: #fff;
-
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+  min-height: 340px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #ffffff;
 }
 
-.mock-browser span {
-  align-self: flex-start;
-  margin-left: 18px;
-
-  color: #e477d4;
-  letter-spacing: 5px;
+.project-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 18px;
 }
 
-.mock-browser strong {
-  font-family: var(--font-title);
-  font-size: clamp(1.5rem, 3vw, 2.5rem);
-  letter-spacing: 0.1em;
-}
+/* Efecto de zoom */
 
-.mock-browser small {
-  max-width: 230px;
-
-  color: #c7bbd8;
-  text-align: center;
+.project-feature:hover .project-visual img {
+  transform: scale(1.04);
 }
 
 .project-content h3 {
@@ -1927,5 +1966,45 @@ details p + p {
   .contact-options label {
     flex: 1;
     justify-content: center;
+  }
+}
+/* Logo Lucila Studio - sin fondo */
+
+.studio-preview-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 440px;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0;
+}
+
+.studio-preview-logo {
+  display: block;
+
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+
+  object-fit: contain;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0;
+}
+
+@media (max-width: 768px) {
+  .studio-preview-logo-wrap {
+    max-width: 320px;
+  }
+
+  .studio-preview-logo {
+    max-width: 300px;
   }
 }
