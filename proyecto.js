@@ -29,14 +29,19 @@ document.addEventListener('DOMContentLoaded', () => {
       role: 'Desarrolladora Web',
 
       technologies: [
-        'HTML',
-        'CSS',
+        'HTML5',
+        'CSS3',
         'JavaScript',
+        'React',
+        'Next.js',
+        'Cloudflare Pages',
         'Supabase',
+        'Git',
+        'GitHub',
         'Diseño responsive'
       ],
 
-      cover: './assets/proyectos/virtuosa-ind/portada.png',
+      cover: './assets/Proyectos/virtuosa-ind/portada.png',
 
       website: 'https://virtuosa-ind.netlify.app/',
       github: '',

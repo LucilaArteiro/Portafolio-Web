@@ -408,6 +408,27 @@
   margin-top: 35px;
 }
 
+/* Instagram: degradado de marca */
+.studio-contact-actions a[href*='instagram.com'] {
+  background: linear-gradient(135deg, #833ab4, #e1306c, #f77737);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* WhatsApp: verde de marca */
+.studio-contact-actions a[href*='wa.me'] {
+  background: #25d366;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* Efectos al pasar el cursor */
+.studio-contact-actions a[href*='instagram.com']:hover,
+.studio-contact-actions a[href*='wa.me']:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+}
+
 /* =========================================
    11. ANIMACIONES DE ENTRADA
 ========================================= */
@@ -684,7 +705,7 @@
 
   .studio-float-three {
     left: -8px;
-    bottom: -2%;
+    bottom: 10%;
   }
 
   .studio-about-grid,
@@ -769,7 +790,7 @@
 
   .studio-float-three {
     left: -5px;
-    bottom: -3%;
+    bottom: 10%;
   }
 
   .studio-process-step {

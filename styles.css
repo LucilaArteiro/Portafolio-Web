@@ -983,7 +983,6 @@ details p + p {
 .tech-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-
   gap: 20px;
 }
 
@@ -1042,6 +1041,58 @@ details p + p {
   color: var(--text-muted);
   font-size: 0.82rem;
   line-height: 1.6;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+  .tech-float {
+    min-width: 75px;
+    padding: 9px 11px;
+    font-size: 0.72rem;
+    border-radius: 11px;
+  }
+
+  /* HTML5: más hacia afuera, arriba a la izquierda */
+  .float-html {
+    top: 10%;
+    left: -25px;
+  }
+
+  /* CSS3: hacia afuera, lado derecho */
+  .float-css {
+    top: 45%;
+    right: -28px;
+  }
+
+  /* JavaScript: abajo a la izquierda */
+  .float-js {
+    bottom: 8%;
+    left: -25px;
+  }
+
+  /* React: arriba a la derecha */
+  .float-react {
+    top: -7%;
+    right: 8%;
+  }
+
+  /* TypeScript: separado de HTML5 */
+  .float-typescript {
+    top: 36%;
+    left: -30px;
+  }
+
+  /* Next.js: abajo a la derecha */
+  .float-next {
+    bottom: 22%;
+    right: -28px;
+  }
+
+  /* Git: debajo de la fotografía */
+  .float-git {
+    bottom: -9%;
+    right: 12%;
+  }
 }
 
 /* =========================================
@@ -1146,81 +1197,85 @@ details p + p {
 
   background: var(--surface);
 }
+/* CONTENIDO DE LA TARJETA */
 
-/* Vista previa de Virtuosa Ind */
+.project-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.project-content h3 {
+  margin-bottom: 14px;
+}
+
+.project-content > p {
+  margin-bottom: 0;
+}
+
+/* ETIQUETAS */
+
+.project-content .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+  margin-bottom: 24px;
+}
+
+/* BOTONES */
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.project-actions .btn {
+  margin: 0;
+}
+
+/* =========================================
+   VISTA PREVIA DE VIRTUOSA IND
+========================================= */
 
 .project-visual {
   width: 100%;
-  min-height: 340px;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
   padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   overflow: hidden;
   border-radius: 18px;
-  background: #ffffff;
+  background: transparent;
 }
 
 .project-visual img {
   display: block;
+
   width: 100%;
   height: 100%;
-  min-height: 340px;
-  object-fit: cover;
-  object-position: top center;
+  min-height: 0;
+
+  object-fit: contain;
+  object-position: center;
+
   border-radius: 18px;
+
+  transition: transform 0.3s ease;
 }
 
 /* Efecto de zoom */
 
 .project-feature:hover .project-visual img {
-  transform: scale(1.04);
-}
-
-.project-content h3 {
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
-  margin-bottom: 20px;
-}
-
-.project-content .btn {
-  margin-top: 28px;
-}
-
-.project-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-
-  gap: 24px;
-}
-
-.project-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-
-  min-height: 300px;
-}
-
-.project-card .text-link {
-  margin-top: auto;
-  padding-top: 22px;
-}
-
-.project-symbol {
-  font-size: 2.5rem;
-  color: var(--pink);
-
-  margin-bottom: 20px;
-}
-
-.tag-wip {
-  color: #f3bf82;
-  background: rgba(243, 191, 130, 0.13);
-}
-
-/* Ocultar proyectos al filtrar */
-
-.project-feature.is-hidden,
-.project-card.is-hidden,
-.project-cards.is-hidden {
-  display: none;
+  transform: scale(1.02);
 }
 
 /* =========================================
@@ -1589,6 +1644,32 @@ details p + p {
   .container {
     width: min(100% - 32px, 1180px);
   }
+  /* Separación de información y botones */
+
+  .project-content {
+    gap: 0;
+  }
+
+  .project-content .chips {
+    margin-top: 20px;
+    margin-bottom: 26px;
+    gap: 9px;
+  }
+
+  /* Botones separados y adaptados al celular */
+
+  .project-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 13px;
+    width: 100%;
+  }
+
+  .project-actions .btn {
+    width: 100%;
+    min-height: 48px;
+  }
 
   .section {
     padding: 75px 0;
@@ -1647,11 +1728,9 @@ details p + p {
   }
 
   .about-grid,
-  .project-cards,
-  .tech-grid {
+  .project-cards {
     grid-template-columns: 1fr;
   }
-
   .about-wide {
     grid-column: auto;
   }
@@ -2006,5 +2085,24 @@ details p + p {
 
   .studio-preview-logo {
     max-width: 300px;
+  }
+}
+/* =====================================
+   LOGO LUCILA STUDIO - VISTA PREVIA
+   AJUSTE EXCLUSIVO PARA CELULARES
+===================================== */
+
+@media (max-width: 600px) {
+  .studio-preview-logo-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .studio-preview-logo {
+    width: 190px;
+    max-width: 55vw;
+    height: auto;
+    object-fit: contain;
   }
 }
